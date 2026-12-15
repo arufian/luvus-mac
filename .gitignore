@@ -1,0 +1,9 @@
+# SwiftPM and bundle outputs
+/.build/
+/.swiftpm/
+/build/
+
+# Local planning notes; not published.
+/PLAN.md
+
+.DS_Store

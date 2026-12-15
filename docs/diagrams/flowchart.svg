@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .term { fill: #e8f1ff; stroke: #2f5fd0; stroke-width: 1.6; }
+      .proc { fill: #f4f6fa; stroke: #48546b; stroke-width: 1.4; }
+      .dec { fill: #fff6e5; stroke: #b9781c; stroke-width: 1.4; }
+      .err { fill: #fdeceb; stroke: #c0392b; stroke-width: 1.4; }
+      .title { font: 600 22px -apple-system, Helvetica, Arial, sans-serif; fill: #1b2230; }
+      .t { font: 13px -apple-system, Helvetica, Arial, sans-serif; fill: #1b2230; text-anchor: middle; }
+      .e { stroke: #3a4458; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+      .el { font: 12px -apple-system, Helvetica, Arial, sans-serif; fill: #3a4458; }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a4458"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1200" height="900"/>
+  <text class="title" x="40" y="44">Connection lifecycle (SessionController)</text>
+
+  <rect class="term" x="470" y="70" width="220" height="46" rx="23"/>
+  <text class="t" x="580" y="98">App launch / Reconnect</text>
+
+  <rect class="proc" x="440" y="150" width="280" height="50"/>
+  <text class="t" x="580" y="172">Resolve client socket</text>
+  <text class="t" x="580" y="190">(home, session, alias)</text>
+
+  <polygon class="dec" points="580,230 700,280 580,330 460,280"/>
+  <text class="t" x="580" y="285">Socket connects?</text>
+
+  <rect class="proc" x="820" y="255" width="260" height="50"/>
+  <text class="t" x="950" y="285">Show "Start server" screen</text>
+
+  <polygon class="dec" points="950,340 1070,390 950,440 830,390"/>
+  <text class="t" x="950" y="395">User clicks Start?</text>
+
+  <rect class="proc" x="820" y="480" width="260" height="56"/>
+  <text class="t" x="950" y="503">Run "luvus server start"</text>
+  <text class="t" x="950" y="522">wait for socket (10 s)</text>
+
+  <rect class="err" x="820" y="580" width="260" height="50"/>
+  <text class="t" x="950" y="610">Show launch error + retry</text>
+
+  <rect class="proc" x="440" y="370" width="280" height="50"/>
+  <text class="t" x="580" y="392">Send Hello(version 22, cols, rows)</text>
+  <text class="t" x="580" y="410">read Welcome</text>
+
+  <polygon class="dec" points="580,450 700,500 580,550 460,500"/>
+  <text class="t" x="580" y="497">Version matches</text>
+  <text class="t" x="580" y="513">and no error?</text>
+
+  <rect class="err" x="90" y="475" width="270" height="50"/>
+  <text class="t" x="225" y="497">Show mismatch screen:</text>
+  <text class="t" x="225" y="515">"run luvus server restart"</text>
+
+  <rect class="proc" x="440" y="585" width="280" height="56"/>
+  <text class="t" x="580" y="607">Ready: send TerminalColors</text>
+  <text class="t" x="580" y="626">then CellPixels</text>
+
+  <rect class="term" x="470" y="675" width="220" height="46" rx="23"/>
+  <text class="t" x="580" y="703">Attached: render loop</text>
+
+  <polygon class="dec" points="580,750 720,795 580,840 440,795"/>
+  <text class="t" x="580" y="792">Session ends how?</text>
+  <text class="t" x="580" y="808">(message / EOF)</text>
+
+  <rect class="proc" x="820" y="770" width="260" height="50"/>
+  <text class="t" x="950" y="792">SwitchSession(name):</text>
+  <text class="t" x="950" y="810">Detach, then resolve new socket</text>
+
+  <rect class="err" x="90" y="770" width="270" height="50"/>
+  <text class="t" x="225" y="792">Detach / ServerShutdown / EOF:</text>
+  <text class="t" x="225" y="810">show Reconnect screen</text>
+
+  <path class="e" d="M580,116 L580,150"/>
+  <path class="e" d="M580,200 L580,230"/>
+  <path class="e" d="M700,280 L820,280"/><text class="el" x="735" y="272">no</text>
+  <path class="e" d="M580,330 L580,370"/><text class="el" x="588" y="352">yes</text>
+  <path class="e" d="M950,305 L950,340"/>
+  <path class="e" d="M950,440 L950,480"/><text class="el" x="958" y="462">yes</text>
+  <path class="e" d="M1070,390 L1120,390 L1120,280 L1080,280"/><text class="el" x="1100" y="380">wait</text>
+  <path class="e" d="M950,536 L950,580"/><text class="el" x="958" y="560">timeout / exit != 0</text>
+  <path class="e" d="M820,508 L760,508 L760,175 L720,175"/><text class="el" x="766" y="350">socket ready</text>
+  <path class="e" d="M1080,605 L1150,605 L1150,410 L1070,400"/><text class="el" x="1156" y="520">retry</text>
+  <path class="e" d="M580,420 L580,450"/>
+  <path class="e" d="M460,500 L360,500"/><text class="el" x="395" y="492">no</text>
+  <path class="e" d="M580,550 L580,585"/><text class="el" x="588" y="570">yes</text>
+  <path class="e" d="M580,641 L580,675"/>
+  <path class="e" d="M580,721 L580,750"/>
+  <path class="e" d="M720,795 L820,795"/><text class="el" x="740" y="787">switch</text>
+  <path class="e" d="M440,795 L360,795"/><text class="el" x="370" y="787">ended</text>
+  <path class="e" d="M1080,795 L1170,795 L1170,60 L580,60 L580,70"/>
+  <path class="e" d="M90,795 L60,795 L60,93 L470,93"/><text class="el" x="66" y="300">Reconnect</text>
+</svg>

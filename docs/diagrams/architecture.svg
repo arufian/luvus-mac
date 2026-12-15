@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="860" viewBox="0 0 1280 860">
+  <defs>
+    <style>
+      .bg { fill: #14161c; }
+      .layer { fill: #1d212b; stroke: #3a4152; stroke-width: 1.5; }
+      .box { fill: #262c3a; stroke: #6c8cff; stroke-width: 1.5; }
+      .core { fill: #232a24; stroke: #6cd38a; stroke-width: 1.5; }
+      .ext { fill: #2b2420; stroke: #e0a050; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .title { font: 600 22px -apple-system, Helvetica, Arial, sans-serif; fill: #e8ecf4; }
+      .layerlabel { font: 600 15px -apple-system, Helvetica, Arial, sans-serif; fill: #9aa4b8; }
+      .label { font: 600 14px -apple-system, Helvetica, Arial, sans-serif; fill: #e8ecf4; }
+      .sub { font: 12px -apple-system, Helvetica, Arial, sans-serif; fill: #aab3c5; }
+      .edge { stroke: #c8cfdc; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .edgelabel { font: 11.5px -apple-system, Helvetica, Arial, sans-serif; fill: #c8cfdc; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c8cfdc"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1280" height="860"/>
+  <text class="title" x="40" y="46">Luvus Mac Client: architecture</text>
+
+  <!-- App layer -->
+  <rect class="layer" x="30" y="70" width="1220" height="230" rx="10"/>
+  <text class="layerlabel" x="48" y="96">LuvusApp (executable, SwiftUI + AppKit)</text>
+  <rect class="box" x="50" y="115" width="260" height="80" rx="8"/>
+  <text class="label" x="66" y="143">LuvusApp</text>
+  <text class="sub" x="66" y="163">App scene, menus, font items</text>
+  <text class="sub" x="66" y="181">Settings scene</text>
+
+  <rect class="box" x="340" y="115" width="280" height="80" rx="8"/>
+  <text class="label" x="356" y="143">SessionController</text>
+  <text class="sub" x="356" y="163">state: noServer / connecting /</text>
+  <text class="sub" x="356" y="181">attached / mismatch / detached</text>
+
+  <rect class="box" x="650" y="115" width="280" height="80" rx="8"/>
+  <text class="label" x="666" y="143">TerminalView (NSView)</text>
+  <text class="sub" x="666" y="163">CoreText grid drawing, cursor</text>
+  <text class="sub" x="666" y="181">keys, IME, mouse, resize</text>
+
+  <rect class="box" x="960" y="115" width="270" height="80" rx="8"/>
+  <text class="label" x="976" y="143">Effects</text>
+  <text class="sub" x="976" y="163">pasteboard, notifications</text>
+  <text class="sub" x="976" y="181">sound, open URL</text>
+
+  <rect class="box" x="340" y="215" width="280" height="64" rx="8"/>
+  <text class="label" x="356" y="241">StatusViews</text>
+  <text class="sub" x="356" y="261">Start server / mismatch / detached</text>
+
+  <!-- Core layer -->
+  <rect class="layer" x="30" y="330" width="1220" height="250" rx="10"/>
+  <text class="layerlabel" x="48" y="356">LuvusCore (library, no UI)</text>
+
+  <rect class="core" x="50" y="375" width="220" height="80" rx="8"/>
+  <text class="label" x="66" y="403">SessionLocator</text>
+  <text class="sub" x="66" y="423">LUVUS_HOME, sessions/,</text>
+  <text class="sub" x="66" y="441">long-path socket alias</text>
+
+  <rect class="core" x="290" y="375" width="220" height="80" rx="8"/>
+  <text class="label" x="306" y="403">ServerLauncher</text>
+  <text class="sub" x="306" y="423">find binary, run</text>
+  <text class="sub" x="306" y="441">"server start", wait</text>
+
+  <rect class="core" x="530" y="375" width="220" height="80" rx="8"/>
+  <text class="label" x="546" y="403">Connection</text>
+  <text class="sub" x="546" y="423">Unix socket, handshake</text>
+  <text class="sub" x="546" y="441">reader thread, writer queue</text>
+
+  <rect class="core" x="770" y="375" width="220" height="80" rx="8"/>
+  <text class="label" x="786" y="403">TerminalGrid</text>
+  <text class="sub" x="786" y="423">apply Frame / FrameDiff</text>
+  <text class="sub" x="786" y="441">dirty rows, cursor</text>
+
+  <rect class="core" x="1010" y="375" width="220" height="80" rx="8"/>
+  <text class="label" x="1026" y="403">KeyTranslator</text>
+  <text class="sub" x="1026" y="423">macOS key + modifiers</text>
+  <text class="sub" x="1026" y="441">to crossterm KeyEvent</text>
+
+  <rect class="core" x="290" y="480" width="460" height="80" rx="8"/>
+  <text class="label" x="306" y="508">Messages + Bincode + Framing</text>
+  <text class="sub" x="306" y="528">ClientMessage / ServerMessage (protocol v22)</text>
+  <text class="sub" x="306" y="546">varint encoding, 4-byte LE length prefix, 64 MiB limit</text>
+
+  <rect class="core" x="770" y="480" width="220" height="80" rx="8"/>
+  <text class="label" x="786" y="508">Palette</text>
+  <text class="sub" x="786" y="528">reset / indexed / RGB</text>
+  <text class="sub" x="786" y="546">default dark theme</text>
+
+  <!-- External layer -->
+  <rect class="ext" x="30" y="620" width="760" height="210" rx="10"/>
+  <text class="layerlabel" x="48" y="646">Existing Luvus (unchanged at runtime)</text>
+  <rect class="ext" x="50" y="665" width="330" height="140" rx="8"/>
+  <text class="label" x="66" y="693">Luvus server (Rust)</text>
+  <text class="sub" x="66" y="713">workspaces, tabs, panes, PTYs</text>
+  <text class="sub" x="66" y="731">agents, orchestration, rendering</text>
+  <text class="sub" x="66" y="749">renders whole UI into a cell grid</text>
+  <text class="sub" x="66" y="767">luvus-client.sock (binary protocol)</text>
+
+  <rect class="ext" x="420" y="665" width="350" height="140" rx="8"/>
+  <text class="label" x="436" y="693">luvus CLI binary</text>
+  <text class="sub" x="436" y="713">"luvus server start"</text>
+  <text class="sub" x="436" y="731">Settings path, PATH, /opt/homebrew/bin</text>
+
+  <rect class="ext" x="830" y="620" width="420" height="210" rx="10"/>
+  <text class="layerlabel" x="848" y="646">macOS services</text>
+  <text class="sub" x="848" y="676">NSPasteboard (copy / paste / images)</text>
+  <text class="sub" x="848" y="700">UserNotifications</text>
+  <text class="sub" x="848" y="724">NSSound</text>
+  <text class="sub" x="848" y="748">NSWorkspace (open URL)</text>
+  <text class="sub" x="848" y="772">UserDefaults (settings)</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M310,155 L340,155"/>
+  <path class="edge" d="M620,155 L650,155"/>
+  <path class="edge" d="M480,195 L480,215"/>
+  <path class="edge" d="M790,195 L790,280 L640,280 L640,375"/>
+  <text class="edgelabel" x="650" y="300">input events</text>
+  <path class="edge" d="M880,375 L880,195"/>
+  <text class="edgelabel" x="888" y="300">dirty rows</text>
+  <path class="edge" d="M1120,375 L1120,330 L860,330 L860,195" />
+  <text class="edgelabel" x="1000" y="322">KeyEvent</text>
+  <path class="edge" d="M440,195 L440,330 L160,330 L160,375"/>
+  <path class="edge" d="M420,195 L400,375"/>
+  <path class="edge" d="M560,195 L600,375"/>
+  <path class="edge" d="M750,415 L770,415"/>
+  <text class="edgelabel" x="735" y="402">frames</text>
+  <path class="edge" d="M640,455 L640,480"/>
+  <path class="edge" d="M880,455 L880,480"/>
+  <path class="edge" d="M720,375 L1000,240 L1000,195"/>
+  <text class="edgelabel" x="900" y="250">effects</text>
+  <path class="edge" style="marker-start:url(#arrow)" d="M420,560 L300,665"/>
+  <text class="edgelabel" x="372" y="606">Unix socket, length-prefixed bincode</text>
+    <path class="edge" d="M290,445 L280,445 L280,595 L595,595 L595,665"/>
+  <text class="edgelabel" x="605" y="640">spawn</text>
+  <path class="edge" d="M1095,195 L1040,620"/>
+</svg>

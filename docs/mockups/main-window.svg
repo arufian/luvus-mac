@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+  <defs>
+    <style>
+      .bg { fill: #f2f2f2; }
+      .win { fill: #ffffff; stroke: #7a7a7a; stroke-width: 1.5; }
+      .bar { fill: #e2e2e2; stroke: #9a9a9a; stroke-width: 1; }
+      .region { fill: #d6d6d6; stroke: #8a8a8a; stroke-width: 1; }
+      .pane { fill: #ececec; stroke: #8a8a8a; stroke-width: 1; }
+      .line { fill: #bdbdbd; }
+      .dot { fill: #9a9a9a; }
+      .t { font: 13px -apple-system, Helvetica, Arial, sans-serif; fill: #333333; }
+      .tb { font: 600 13px -apple-system, Helvetica, Arial, sans-serif; fill: #333333; }
+      .note { font: italic 12px -apple-system, Helvetica, Arial, sans-serif; fill: #555555; }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="820"/>
+  <rect class="win" x="40" y="30" width="1200" height="740" rx="10"/>
+  <rect class="bar" x="40" y="30" width="1200" height="34" rx="10"/>
+  <circle class="dot" cx="64" cy="47" r="6"/><circle class="dot" cx="84" cy="47" r="6"/><circle class="dot" cx="104" cy="47" r="6"/>
+  <text class="tb" x="600" y="52">Luvus Mac Client · default</text>
+  <text class="note" x="1000" y="52">native title bar</text>
+
+  <rect class="region" x="50" y="74" width="1180" height="26"/>
+  <text class="t" x="62" y="92">Luvus tab bar (server-rendered cells): tab 1  |  tab 2  |  +</text>
+
+  <rect class="region" x="50" y="106" width="250" height="620"/>
+  <text class="tb" x="62" y="128">Workspaces sidebar</text>
+  <rect class="line" x="62" y="142" width="200" height="10"/>
+  <rect class="line" x="62" y="162" width="170" height="10"/>
+  <rect class="line" x="62" y="182" width="190" height="10"/>
+  <text class="tb" x="62" y="226">Agents</text>
+  <text class="t" x="62" y="250">claude: busy</text>
+  <text class="t" x="62" y="272">codex: waiting for input</text>
+  <text class="t" x="62" y="294">pi: done</text>
+
+  <rect class="pane" x="306" y="106" width="460" height="620"/>
+  <text class="tb" x="318" y="128">Pane 1 (agent PTY)</text>
+  <rect class="line" x="318" y="146" width="400" height="9"/>
+  <rect class="line" x="318" y="164" width="340" height="9"/>
+  <rect class="line" x="318" y="182" width="380" height="9"/>
+  <rect class="line" x="318" y="200" width="260" height="9"/>
+  <rect x="318" y="700" width="10" height="16" fill="#555555"/>
+  <text class="note" x="334" y="713">block cursor (host cursor style)</text>
+
+  <rect class="pane" x="772" y="106" width="458" height="300"/>
+  <text class="tb" x="784" y="128">Pane 2 (shell)</text>
+  <rect class="line" x="784" y="146" width="380" height="9"/>
+  <rect class="line" x="784" y="164" width="300" height="9"/>
+
+  <rect class="pane" x="772" y="412" width="458" height="314"/>
+  <text class="tb" x="784" y="434">Pane 3 (FILES / DIFF native view)</text>
+  <rect class="line" x="784" y="452" width="360" height="9"/>
+  <rect class="line" x="784" y="470" width="310" height="9"/>
+
+  <rect class="region" x="50" y="732" width="1180" height="28"/>
+  <text class="t" x="62" y="751">Luvus bottom bar (server-rendered cells): session, agents, usage</text>
+
+  <text class="note" x="40" y="796">Whole content area is one TerminalView drawing the server cell grid. Every key except Cmd+Q goes to Luvus.</text>
+</svg>

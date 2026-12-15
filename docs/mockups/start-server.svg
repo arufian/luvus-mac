@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+  <defs>
+    <style>
+      .bg { fill: #f2f2f2; }
+      .win { fill: #ffffff; stroke: #7a7a7a; stroke-width: 1.5; }
+      .bar { fill: #e2e2e2; stroke: #9a9a9a; stroke-width: 1; }
+      .card { fill: #f7f7f7; stroke: #8a8a8a; stroke-width: 1.2; }
+      .btn { fill: #cfcfcf; stroke: #6a6a6a; stroke-width: 1.2; }
+      .btn2 { fill: #ffffff; stroke: #6a6a6a; stroke-width: 1.2; }
+      .field { fill: #ffffff; stroke: #9a9a9a; stroke-width: 1; }
+      .dot { fill: #9a9a9a; }
+      .h { font: 600 22px -apple-system, Helvetica, Arial, sans-serif; fill: #222222; text-anchor: middle; }
+      .t { font: 14px -apple-system, Helvetica, Arial, sans-serif; fill: #444444; text-anchor: middle; }
+      .tl { font: 13px -apple-system, Helvetica, Arial, sans-serif; fill: #444444; }
+      .b { font: 600 14px -apple-system, Helvetica, Arial, sans-serif; fill: #222222; text-anchor: middle; }
+      .note { font: italic 12px -apple-system, Helvetica, Arial, sans-serif; fill: #555555; }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="820"/>
+  <rect class="win" x="40" y="30" width="1200" height="740" rx="10"/>
+  <rect class="bar" x="40" y="30" width="1200" height="34" rx="10"/>
+  <circle class="dot" cx="64" cy="47" r="6"/><circle class="dot" cx="84" cy="47" r="6"/><circle class="dot" cx="104" cy="47" r="6"/>
+  <text class="b" x="640" y="52">Luvus Mac Client · default</text>
+
+  <rect class="card" x="390" y="200" width="500" height="340" rx="12"/>
+  <text class="h" x="640" y="250">No Luvus server is running</text>
+  <text class="t" x="640" y="282">Session "default" at ~/.luvus</text>
+  <text class="t" x="640" y="306">Starting the server restores your saved layout.</text>
+
+  <text class="tl" x="430" y="352">luvus binary</text>
+  <rect class="field" x="430" y="362" width="420" height="30" rx="5"/>
+  <text class="tl" x="442" y="382">/opt/homebrew/bin/luvus</text>
+
+  <rect class="btn" x="430" y="420" width="200" height="40" rx="8"/>
+  <text class="b" x="530" y="445">Start server</text>
+  <rect class="btn2" x="650" y="420" width="200" height="40" rx="8"/>
+  <text class="b" x="750" y="445">Retry connect</text>
+
+  <text class="t" x="640" y="500">Status / error text appears here</text>
+
+  <text class="note" x="390" y="580">Same card layout is reused for: protocol mismatch ("run luvus server restart"),</text>
+  <text class="note" x="390" y="598">detached ("Reconnect"), and server stopped ("Start server").</text>
+</svg>

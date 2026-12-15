@@ -1,0 +1,360 @@
+diff --git a/src/ipc/protocol.rs b/src/ipc/protocol.rs
+index 07534b1..ad3cad3 100644
+--- a/src/ipc/protocol.rs
++++ b/src/ipc/protocol.rs
+@@ -1575,3 +1575,355 @@ mod size_probe {
+         );
+     }
+ }
++
++/// Wire fixtures for the unofficial Luvus Mac Client, which decodes and
++/// encodes the same bytes in its Swift tests. Writes them only when
++/// `LUVUS_SWIFT_FIXTURES` names the output file:
++/// `LUVUS_SWIFT_FIXTURES=/path/to/wire-fixtures.txt cargo test swift_client_wire_fixtures`.
++#[cfg(test)]
++mod swift_client_fixtures {
++    use super::*;
++    use ratatui::crossterm::event::{
++        KeyCode, KeyEventKind, KeyEventState, KeyModifiers, MouseButton, MouseEventKind,
++    };
++
++    fn payload(message: &impl Serialize) -> String {
++        let bytes = bincode::serde::encode_to_vec(message, bincode::config::standard())
++            .expect("fixture message encodes");
++        bytes.iter().map(|byte| format!("{byte:02x}")).collect()
++    }
++
++    fn key(code: KeyCode, modifiers: KeyModifiers) -> ClientMessage {
++        ClientMessage::Key(KeyEvent::new(code, modifiers))
++    }
++
++    fn mouse(kind: MouseEventKind, column: u16, row: u16, modifiers: KeyModifiers) -> ClientMessage {
++        ClientMessage::Mouse(MouseEvent {
++            kind,
++            column,
++            row,
++            modifiers,
++        })
++    }
++
++    fn fixture_frame() -> FrameData {
++        let cell = |symbol: &str, fg: u32, bg: u32, mods: u16| CellData {
++            symbol: symbol.to_string(),
++            fg,
++            bg,
++            mods,
++        };
++        FrameData {
++            width: 3,
++            height: 2,
++            cells: vec![
++                cell("A", 0, 0, 0),
++                cell("雪", pack(Color::Indexed(4)), pack(Color::Rgb(1, 2, 3)), 0),
++                cell("", pack(Color::Indexed(4)), pack(Color::Rgb(1, 2, 3)), 0),
++                cell("─", pack(Color::Rgb(200, 255, 26)), 0, Modifier::BOLD.bits()),
++                cell(" ", 0, 0, (Modifier::REVERSED | Modifier::ITALIC).bits()),
++                cell("z", pack(Color::LightRed), 0, Modifier::CROSSED_OUT.bits()),
++            ],
++            hyperlinks: vec![FrameHyperlink {
++                start: 3,
++                end: 5,
++                uri: "https://example.com/a".to_string(),
++            }],
++            cursor: Some((1, 1)),
++            cursor_visible: true,
++            cursor_style: HostCursorStyle {
++                shape: 2,
++                blinking: true,
++                color: Some(0xff8800),
++                explicit: true,
++            },
++        }
++    }
++
++    fn fixtures() -> Vec<(&'static str, String)> {
++        let none = KeyModifiers::NONE;
++        let mut keypad_enter = KeyEvent::new(KeyCode::Enter, none);
++        keypad_enter.state = KeyEventState::KEYPAD;
++        let mut repeat_x = KeyEvent::new(KeyCode::Char('x'), none);
++        repeat_x.kind = KeyEventKind::Repeat;
++        let mut palette = [[0u8; 3]; 16];
++        for (index, entry) in palette.iter_mut().enumerate() {
++            let value = index as u8 * 16;
++            *entry = [value, value.wrapping_add(1), 255 - value];
++        }
++        let colors = TerminalColors {
++            fg: [205, 214, 244],
++            bg: [30, 30, 46],
++            palette,
++        };
++        vec![
++            (
++                "client.hello",
++                payload(&ClientMessage::Hello {
++                    version: PROTOCOL_VERSION,
++                    cols: 120,
++                    rows: 40,
++                }),
++            ),
++            ("client.key.char_a", payload(&key(KeyCode::Char('a'), none))),
++            (
++                "client.key.ctrl_b",
++                payload(&key(KeyCode::Char('b'), KeyModifiers::CONTROL)),
++            ),
++            (
++                "client.key.shift_upper_a",
++                payload(&key(KeyCode::Char('A'), KeyModifiers::SHIFT)),
++            ),
++            (
++                "client.key.alt_backspace",
++                payload(&key(KeyCode::Backspace, KeyModifiers::ALT)),
++            ),
++            (
++                "client.key.shift_enter",
++                payload(&key(KeyCode::Enter, KeyModifiers::SHIFT)),
++            ),
++            (
++                "client.key.backtab",
++                payload(&key(KeyCode::BackTab, KeyModifiers::SHIFT)),
++            ),
++            ("client.key.f5", payload(&key(KeyCode::F(5), none))),
++            ("client.key.esc", payload(&key(KeyCode::Esc, none))),
++            (
++                "client.key.ctrl_alt_left",
++                payload(&key(
++                    KeyCode::Left,
++                    KeyModifiers::CONTROL | KeyModifiers::ALT,
++                )),
++            ),
++            ("client.key.snow", payload(&key(KeyCode::Char('雪'), none))),
++            ("client.key.emoji", payload(&key(KeyCode::Char('😀'), none))),
++            (
++                "client.key.super_c",
++                payload(&key(KeyCode::Char('c'), KeyModifiers::SUPER)),
++            ),
++            (
++                "client.key.keypad_enter",
++                payload(&ClientMessage::Key(keypad_enter)),
++            ),
++            ("client.key.repeat_x", payload(&ClientMessage::Key(repeat_x))),
++            (
++                "client.mouse.down_left",
++                payload(&mouse(
++                    MouseEventKind::Down(MouseButton::Left),
++                    10,
++                    5,
++                    none,
++                )),
++            ),
++            (
++                "client.mouse.drag_right_shift",
++                payload(&mouse(
++                    MouseEventKind::Drag(MouseButton::Right),
++                    300,
++                    200,
++                    KeyModifiers::SHIFT,
++                )),
++            ),
++            (
++                "client.mouse.up_middle",
++                payload(&mouse(MouseEventKind::Up(MouseButton::Middle), 1, 2, none)),
++            ),
++            (
++                "client.mouse.moved",
++                payload(&mouse(MouseEventKind::Moved, 7, 8, none)),
++            ),
++            (
++                "client.mouse.scroll_up",
++                payload(&mouse(MouseEventKind::ScrollUp, 0, 0, none)),
++            ),
++            (
++                "client.mouse.scroll_right",
++                payload(&mouse(MouseEventKind::ScrollRight, 3, 4, KeyModifiers::CONTROL)),
++            ),
++            (
++                "client.paste",
++                payload(&ClientMessage::Paste("hello\n雪".to_string())),
++            ),
++            (
++                "client.clipboard_image",
++                payload(&ClientMessage::ClipboardImage(vec![137, 80, 78, 71])),
++            ),
++            (
++                "client.resize",
++                payload(&ClientMessage::Resize {
++                    cols: 300,
++                    rows: 80,
++                    cell_width_px: 16,
++                    cell_height_px: 32,
++                }),
++            ),
++            ("client.detach", payload(&ClientMessage::Detach)),
++            (
++                "client.terminal_colors.some",
++                payload(&ClientMessage::TerminalColors(Some(colors))),
++            ),
++            (
++                "client.terminal_colors.none",
++                payload(&ClientMessage::TerminalColors(None)),
++            ),
++            (
++                "client.cell_pixels",
++                payload(&ClientMessage::CellPixels {
++                    cell_width_px: 8,
++                    cell_height_px: 17,
++                }),
++            ),
++            (
++                "client.health_check",
++                payload(&ClientMessage::HealthCheck { nonce: 70_000 }),
++            ),
++            (
++                "client.clipboard_succeeded",
++                payload(&ClientMessage::ClipboardSucceeded { receipt: 42 }),
++            ),
++            (
++                "server.welcome.ok",
++                payload(&ServerMessage::Welcome {
++                    version: PROTOCOL_VERSION,
++                    error: None,
++                }),
++            ),
++            (
++                "server.welcome.error",
++                payload(&ServerMessage::Welcome {
++                    version: PROTOCOL_VERSION,
++                    error: Some("protocol version mismatch".to_string()),
++                }),
++            ),
++            (
++                "server.ready",
++                payload(&ServerMessage::Ready {
++                    probe_terminal: true,
++                }),
++            ),
++            ("server.frame", payload(&ServerMessage::Frame(fixture_frame()))),
++            (
++                "server.frame_diff",
++                payload(&ServerMessage::FrameDiff(FrameDiff {
++                    width: 3,
++                    height: 2,
++                    runs: vec![
++                        DiffRun {
++                            start: 0,
++                            fg: pack(Color::Indexed(2)),
++                            bg: 0,
++                            mods: Modifier::UNDERLINED.bits(),
++                            symbols: vec!["o".to_string(), "k".to_string()],
++                        },
++                        DiffRun {
++                            start: 5,
++                            fg: 0,
++                            bg: pack(Color::Rgb(9, 8, 7)),
++                            mods: 0,
++                            symbols: vec!["!".to_string()],
++                        },
++                    ],
++                    cursor: None,
++                    cursor_visible: false,
++                    cursor_style: HostCursorStyle::default(),
++                })),
++            ),
++            (
++                "server.notify",
++                payload(&ServerMessage::Notify("agent done".to_string())),
++            ),
++            (
++                "server.sound",
++                payload(&ServerMessage::Sound(SoundSignal {
++                    cue: crate::sound::SoundCue::Done,
++                    style: crate::sound::SoundStyle::Soft,
++                })),
++            ),
++            (
++                "server.clipboard",
++                payload(&ServerMessage::Clipboard("copied".to_string())),
++            ),
++            (
++                "server.open_url",
++                payload(&ServerMessage::OpenUrl("https://example.com/".to_string())),
++            ),
++            (
++                "server.switch_session",
++                payload(&ServerMessage::SwitchSession {
++                    name: "work".to_string(),
++                }),
++            ),
++            ("server.detach", payload(&ServerMessage::Detach)),
++            (
++                "server.server_shutdown",
++                payload(&ServerMessage::ServerShutdown {
++                    reason: "stopped".to_string(),
++                }),
++            ),
++            (
++                "server.prepared_frame",
++                payload(&ServerMessage::PreparedFrame {
++                    ticket: 9,
++                    frame: fixture_frame(),
++                }),
++            ),
++            (
++                "server.health_check",
++                payload(&ServerMessage::HealthCheck { nonce: 5 }),
++            ),
++            (
++                "server.endpoint_identity",
++                payload(&ServerMessage::EndpointIdentity {
++                    boot_id: 0x1234_5678_9abc,
++                    session: "default".to_string(),
++                }),
++            ),
++            (
++                "server.clipboard_tracked",
++                payload(&ServerMessage::ClipboardTracked {
++                    text: "tracked".to_string(),
++                    receipt: 77,
++                }),
++            ),
++            (
++                "server.shell_workspaces",
++                payload(&ServerMessage::ShellWorkspaces(vec![ShellWorkspace {
++                    dot: "●".to_string(),
++                    dot_color: 0x00ff00,
++                    id: "w1".to_string(),
++                    index: 0,
++                    name: "main".to_string(),
++                    cwd: "/tmp".to_string(),
++                    branch: None,
++                    active: true,
++                    selected: false,
++                    nested: false,
++                }])),
++            ),
++            (
++                "server.machine_catalog_changed",
++                payload(&ServerMessage::MachineCatalogChanged { revision: 3 }),
++            ),
++        ]
++    }
++
++    fn render() -> String {
++        let mut out = String::from(
++            "# Generated from a Luvus checkout by `scripts/regen-fixtures.sh`.\n\
++             # Each line: <name> <bincode payload as hex, without the length prefix>.\n",
++        );
++        out.push_str(&format!("protocol_version {PROTOCOL_VERSION}\n"));
++        for (name, hex) in fixtures() {
++            out.push_str(&format!("{name} {hex}\n"));
++        }
++        out
++    }
++
++    #[test]
++    fn swift_client_wire_fixtures() {
++        let Some(path) = std::env::var_os("LUVUS_SWIFT_FIXTURES") else {
++            return;
++        };
++        std::fs::write(&path, render()).expect("write Swift wire fixtures");
++    }
++}
