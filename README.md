@@ -25,7 +25,9 @@ sidebars, tabs, splits, agent status, Mission Control, Git views and modules.
 Nothing in Luvus is reimplemented, and Luvus itself is not modified.
 
 <p align="center">
-  <img src="docs/mockups/main-window.svg" alt="Wireframe of the attached window" width="720" />
+  <img src="docs/screenshot.png" alt="Luvus Mac Client attached to a Luvus session with a workspace sidebar, agent list, and three panes" width="880" />
+  <br />
+  <sub>Illustration of the window layout. The projects, agents and output are made up.</sub>
 </p>
 
 ## Requirements
@@ -140,9 +142,11 @@ pair them with an isolated `LUVUS_HOME`.
 
 When any of them is set, the app does not take keyboard focus.
 
-### App icon
+### Images
 
-`assets/icon.png` is drawn by `swift scripts/make-icon.swift assets/icon.png`.
+- `assets/icon.png` is drawn by `swift scripts/make-icon.swift assets/icon.png`.
+- `docs/screenshot.png` is drawn by
+  `swift scripts/make-screenshot.swift docs/screenshot.png`.
 
 ## License
 
