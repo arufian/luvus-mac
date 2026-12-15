@@ -26,8 +26,6 @@ Nothing in Luvus is reimplemented, and Luvus itself is not modified.
 
 <p align="center">
   <img src="docs/screenshot.png" alt="Luvus Mac Client attached to a Luvus session with a workspace sidebar, agent list, and three panes" width="880" />
-  <br />
-  <sub>Illustration of the window layout. The projects, agents and output are made up.</sub>
 </p>
 
 ## Requirements
