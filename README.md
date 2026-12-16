@@ -28,11 +28,37 @@ Nothing in Luvus is reimplemented, and Luvus itself is not modified.
   <img src="docs/screenshot.png" alt="Luvus Mac Client attached to a Luvus session with a workspace sidebar, agent list, and three panes" width="880" />
 </p>
 
+## Install
+
+Download the prebuilt app from the latest release:
+https://github.com/arufian/luvus-mac/releases/latest
+
+Or install it from Terminal in one step:
+
+```bash
+curl -fL -o /tmp/luvus-mac.zip \
+  https://github.com/arufian/luvus-mac/releases/download/v0.1.0/Luvus-Mac-Client-0.1.0.zip \
+  && ditto -x -k /tmp/luvus-mac.zip /Applications \
+  && rm /tmp/luvus-mac.zip \
+  && open "/Applications/Luvus Mac Client.app"
+```
+
+To install by hand, unzip `Luvus-Mac-Client-<version>.zip` and drag
+**Luvus Mac Client.app** to `/Applications`.
+
+- The prebuilt app runs on Apple Silicon (arm64) with macOS 14 or later. On an
+  Intel Mac, build it from source (see below).
+- The app is ad-hoc signed, not notarized. If a browser download is blocked on
+  first launch, right-click the app → **Open** (macOS 14), or open System
+  Settings → Privacy & Security and click **Open Anyway** (macOS 15 and later).
+  The Terminal install above does not hit this prompt.
+- You still need a `luvus` binary; see Requirements.
+
 ## Requirements
 
 - macOS 14 or later.
-- Swift 6 toolchain. The Xcode Command Line Tools are enough; full Xcode is
-  not required.
+- To build from source: Swift 6 toolchain. The Xcode Command Line Tools are
+  enough; full Xcode is not required.
 - A [`luvus`](https://github.com/RizRiyz/luvus#install) binary that speaks
   client protocol **22** (current Luvus `main`) or **20** (Luvus v0.14.x
   releases). The app offers 22 first and falls back to 20.
@@ -42,7 +68,7 @@ No third-party Swift packages are used.
 ## Build and run
 
 ```bash
-git clone <this repository> luvus-mac
+git clone https://github.com/arufian/luvus-mac.git
 cd luvus-mac
 
 swift run LuvusMacClient          # development build
